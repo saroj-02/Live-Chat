@@ -1,0 +1,7 @@
+{
+  "node": {},
+  "generates": "./convex/_generated",
+  "auth": {
+    "provider": "clerk"
+  }
+}

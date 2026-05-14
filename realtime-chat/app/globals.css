@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium Light Theme - Sophisticated Grays and Blues */
+  --sidebar-bg: hsl(220, 20%, 98%);
+  --chat-bg: hsl(0, 0%, 100%);
+  --header-bg: hsla(220, 20%, 98%, 0.8);
+  --input-bg: hsl(210, 20%, 96%);
+  --item-hover-bg: hsl(210, 20%, 94%);
+  --item-active-bg: hsl(221, 83%, 53%);
+  --text-primary: hsl(222, 47%, 11%);
+  --text-secondary: hsl(215, 16%, 47%);
+  --accent-color: hsl(221, 83%, 53%);
+  --border-color: hsl(214, 32%, 91%);
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222, 47%, 11%);
+  
+  --message-self-bg: linear-gradient(135deg, hsl(221, 83%, 53%), hsl(221, 83%, 43%));
+  --message-self-text: hsl(0, 0%, 100%);
+  --message-other-bg: hsl(210, 20%, 96%);
+  --message-other-text: hsl(222, 47%, 11%);
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  --glass-bg: hsla(0, 0%, 100%, 0.7);
+  --glass-border: hsla(214, 32%, 91%, 0.5);
+}
+
+.dark {
+  /* Premium Dark Theme - Deep Obsidian and Navy */
+  --sidebar-bg: hsl(222, 47%, 6%);
+  --chat-bg: hsl(222, 47%, 4%);
+  --header-bg: hsla(222, 47%, 6%, 0.8);
+  --input-bg: hsl(224, 47%, 12%);
+  --item-hover-bg: hsl(224, 47%, 14%);
+  --item-active-bg: hsl(217, 91%, 60%);
+  --text-primary: hsl(213, 31%, 91%);
+  --text-secondary: hsl(215, 20%, 65%);
+  --accent-color: hsl(217, 91%, 60%);
+  --border-color: hsl(222, 47%, 12%);
+  --background: hsl(222, 47%, 4%);
+  --foreground: hsl(213, 31%, 91%);
+  
+  --message-self-bg: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(217, 91%, 50%));
+  --message-self-text: hsl(0, 0%, 100%);
+  --message-other-bg: hsl(224, 47%, 12%);
+  --message-other-text: hsl(213, 31%, 91%);
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.6);
+  
+  --glass-bg: hsla(222, 47%, 6%, 0.7);
+  --glass-border: hsla(222, 47%, 12%, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--chat-bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Hide scrollbar but allow scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Premium Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-slideUp { animation: slideUp 0.3s ease-out forwards; }
+.animate-slideInRight { animation: slideInRight 0.3s ease-out forwards; }
+.animate-scaleIn { animation: scaleIn 0.2s ease-out forwards; }
+
+/* Subtle Hover Effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.active-scale:active {
+  transform: scale(0.98);
+}
+
